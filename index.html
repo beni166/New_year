@@ -94,6 +94,22 @@
 
         </div>
 
+
+        <!-- Lecteur musical -->
+
+        <audio id="newYearMusic" loop preload="auto">
+            <source
+                src="audio/We Wish You a Merry Christmas with Lyrics  Christmas Carol & Song - Christmas Songs and Carols - Love to Sing.mp3"
+                type="audio/mpeg">
+            Votre navigateur ne supporte pas la lecture audio.
+        </audio>
+
+        <button id="musicButton" class="music-button" type="button">
+            <span id="musicIcon">▶</span>
+            <span id="musicText">Écouter la musique</span>
+        </button>
+
+
     </section>
 
 
@@ -128,13 +144,11 @@
 
             if (now >= newYearDate) {
 
-                // Masquer le compte à rebours
-
                 countdownSection.hidden = true;
 
-                // Afficher la nouvelle page
-
                 newYearSection.hidden = false;
+
+                startCelebrationMusic();
 
                 return true;
             }
@@ -214,6 +228,82 @@
         // Exécution immédiate au chargement
 
         updateCountdown();
+
+
+        // ==============================
+        // MUSIQUE NOUVELLE ANNÉE
+        // ==============================
+
+        const music = document.getElementById("newYearMusic");
+
+        const musicButton = document.getElementById("musicButton");
+
+        const musicIcon = document.getElementById("musicIcon");
+
+        const musicText = document.getElementById("musicText");
+
+
+        // Fonction de lecture
+
+        async function playMusic() {
+
+            try {
+
+                await music.play();
+
+                musicIcon.textContent = "Ⅱ";
+
+                musicText.textContent = "Mettre en pause";
+
+            } catch (error) {
+
+                console.log("Lecture audio impossible :", error);
+
+                musicText.textContent = "Cliquer pour écouter";
+
+            }
+
+        }
+
+
+        // Fonction pause
+
+        function pauseMusic() {
+
+            music.pause();
+
+            musicIcon.textContent = "▶";
+
+            musicText.textContent = "Reprendre la musique";
+
+        }
+
+
+        // Bouton de contrôle
+
+        musicButton.addEventListener("click", () => {
+
+            if (music.paused) {
+
+                playMusic();
+
+            } else {
+
+                pauseMusic();
+
+            }
+
+        });
+
+
+        // Démarrer la musique lorsque la nouvelle année arrive
+
+        function startCelebrationMusic() {
+
+            playMusic();
+
+        }
+
     </script>
 
 </body>
