@@ -1,0 +1,429 @@
+/* body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Montserrat';
+    background: radial-gradient(circle at 50% 40%,
+            #292010 0%,
+            #3e381d 40%,
+            #594918 100%);
+}
+
+.countdown-section {
+    height: 100%;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.section-label {
+    color: goldenrod;
+}
+
+.countdown-section h2 {
+    color: white;
+    font-family: 'Cormorant Garamond';
+    font-weight: 400;
+    font-size: 80px;
+}
+
+.countdown-section h2 span{
+    color: gold;
+}
+
+.countdown {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.time-box {
+    width: 130px;
+    padding: 25px 10px;
+    border: 1px solid #a78b49;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(225, 225, 225, 0.14);
+    backdrop-filter: blur(5px);
+}
+
+#days {
+    font-size: 55px;
+    color: #a78b49;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+#hours {
+    font-size: 55px;
+    color: #a78b49;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+#minutes {
+    font-size: 55px;
+    color: #a78b49;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+#seconds {
+    font-size: 55px;
+    color: #a78b49;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.time-box small {
+    color: rgba(240, 248, 255, 0.374);
+}
+
+@media (max-width: 768px) {
+    .countdown{
+        flex-wrap: wrap;
+    }
+    .time-box {
+        width: 115px;
+    }
+
+}
+
+@media (max-width: 400px) {
+
+    .time-box {
+        width: 105px;
+        padding: 20px 5px;
+    }
+
+    .time-box span {
+        font-size: 42px;
+    }
+
+} */
+
+
+/* ==============================
+   1. RESET ET CONFIGURATION
+============================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Montserrat', sans-serif;
+
+    background: radial-gradient(circle at 50% 40%,
+            #292010 0%,
+            #3e381d 40%,
+            #594918 100%);
+
+    color: white;
+}
+
+/* ==============================
+   2. SECTION COUNTDOWN
+============================== */
+
+.countdown-section {
+    min-height: 100vh;
+    padding: 80px 20px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+}
+
+.section-label {
+    color: goldenrod;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: 500;
+}
+
+/* ==============================
+   3. TITRE
+============================== */
+
+.countdown-section h2 {
+    color: white;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+
+    font-size: clamp(35px, 6vw, 80px);
+
+    margin: 20px 0 45px;
+    line-height: 1.15;
+}
+
+.countdown-section h2 span {
+    color: gold;
+}
+
+/* ==============================
+   4. CONTAINER COUNTDOWN
+============================== */
+
+.countdown {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 20px;
+    width: 100%;
+    max-width: 680px;
+}
+
+/* ==============================
+   5. TIME BOX
+============================== */
+
+.time-box {
+    min-width: 0;
+    padding: 25px 10px;
+
+    border: 1px solid #a78b49;
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    background: rgba(225, 225, 225, 0.14);
+
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+
+    transition: transform 0.3s ease,
+        background 0.3s ease;
+}
+
+.time-box:hover {
+    transform: translateY(-5px);
+    background: rgba(225, 225, 225, 0.22);
+}
+
+/* ==============================
+   6. CHIFFRES
+============================== */
+
+.time-box span {
+    font-size: clamp(35px, 5vw, 55px);
+    color: #d4af5a;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.time-box small {
+    color: rgba(240, 248, 255, 0.6);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* ==============================
+   7. MESSAGE FINAL
+============================== */
+
+.celebration-message {
+    color: gold;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(35px, 6vw, 65px);
+    margin-top: 30px;
+}
+
+/* ==============================
+   8. RESPONSIVE TABLETTE
+============================== */
+
+@media (max-width: 768px) {
+
+    .countdown-section {
+        padding: 60px 20px;
+    }
+
+    .countdown {
+        grid-template-columns: repeat(2, minmax(0, 130px));
+        justify-content: center;
+        gap: 15px;
+    }
+
+}
+
+/* ==============================
+   9. RESPONSIVE MOBILE
+============================== */
+
+@media (max-width: 400px) {
+
+    .countdown-section {
+        padding: 40px 15px;
+    }
+
+    .section-label {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+
+    .countdown {
+        gap: 12px;
+    }
+
+    .time-box {
+        padding: 20px 5px;
+    }
+
+    .time-box small {
+        font-size: 9px;
+    }
+
+}
+
+/* ==============================
+   PAGE BONNE ANNÉE 2027
+============================== */
+
+.new-year-section {
+    min-height: 100vh;
+    padding: 60px 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    background:
+        radial-gradient(circle at center,
+            #59451b 0%,
+            #292010 45%,
+            #080808 100%);
+
+    overflow: hidden;
+    position: relative;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Contenu principal */
+
+.celebration-content {
+    max-width: 850px;
+    width: 100%;
+
+    position: relative;
+    z-index: 2;
+
+    animation: appear 1.5s ease forwards;
+}
+
+/* Grand titre */
+
+.celebration-content h1 {
+    display: flex;
+    flex-direction: column;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 9vw, 100px);
+    font-weight: 600;
+
+    color: white;
+    line-height: 1.1;
+
+    margin: 30px 0;
+}
+
+.celebration-content h1 span {
+    color: #e5bb59;
+    font-size: 1.4em;
+
+    text-shadow: 0 0 30px rgba(218, 165, 32, 0.4);
+}
+
+/* Ligne dorée */
+
+.gold-line {
+    width: 120px;
+    height: 2px;
+
+    margin: 30px auto;
+
+    background: linear-gradient(90deg,
+            transparent,
+            gold,
+            transparent);
+}
+
+/* Sous-titre */
+
+.celebration-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 48px);
+    font-weight: 400;
+
+    color: #e5bb59;
+}
+
+/* Message de vœux */
+
+.wish-message {
+    max-width: 650px;
+    margin: 25px auto;
+
+    font-size: clamp(14px, 2vw, 17px);
+    line-height: 2;
+
+    color: rgba(255, 255, 255, 0.8);
+}
+
+/* Message final */
+
+.final-message {
+    color: gold;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    margin-top: 35px;
+}
+
+.signature {
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 13px;
+}
+
+/* Animation d'apparition */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 480px) {
+
+    .new-year-section {
+        padding: 40px 18px;
+    }
+
+    .wish-message {
+        line-height: 1.8;
+    }
+
+    .final-message {
+        font-size: 25px;
+    }
+
+}

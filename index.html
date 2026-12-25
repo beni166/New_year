@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Célébrons ensemble la nouvelle année 2027.">
+
+    <title>New Year 2027 | Golden Celebration</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PAGE 1 : COMPTE À REBOURS -->
+
+    <section class="countdown-section" id="countdown">
+
+        <p class="section-label">THE COUNTDOWN BEGINS</p>
+
+        <h2>
+            Le début d'une nouvelle histoire <br>
+            <span>nouvelle année dans :</span>
+        </h2>
+
+        <div class="countdown">
+
+            <div class="time-box">
+                <span id="days">00</span>
+                <small>JOURS</small>
+            </div>
+
+            <div class="time-box">
+                <span id="hours">00</span>
+                <small>HEURES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="minutes">00</span>
+                <small>MINUTES</small>
+            </div>
+
+            <div class="time-box">
+                <span id="seconds">00</span>
+                <small>SECONDES</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PAGE 2 : BONNE ANNÉE -->
+
+    <section class="new-year-section" id="newYear" hidden>
+
+        <div class="celebration-content">
+
+            <p class="section-label">A NEW CHAPTER BEGINS</p>
+
+            <h1>
+                HAPPY NEW YEAR
+                <span>2027</span>
+            </h1>
+
+            <div class="gold-line"></div>
+
+            <h2>Bonne et heureuse année !</h2>
+
+            <p class="wish-message">
+                Que cette nouvelle année soit remplie de bonheur,
+                de réussite, de santé, d'amour et de belles opportunités.
+                <br><br>
+                Que chacun de tes rêves devienne une réalité
+                et que chaque jour t'apporte une nouvelle raison de sourire.
+            </p>
+
+            <p class="final-message">
+                Meilleurs vœux pour 2027 !
+            </p>
+
+            <div class="signature">
+                Avec mes meilleurs sentiments ❤️
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <script>
+        /* ==============================
+           1. DATE DU NOUVEL AN
+        ============================== */
+
+        // Le 1er janvier 2027 à 00h00 (heure du Togo : UTC)
+
+        const newYearDate = new Date("2027-01-01T00:00:00Z").getTime();
+
+
+        /* ==============================
+           2. RÉCUPÉRATION DES SECTIONS
+        ============================== */
+
+        const countdownSection = document.getElementById("countdown");
+
+        const newYearSection = document.getElementById("newYear");
+
+
+        /* ==============================
+           3. FONCTION DE VÉRIFICATION
+        ============================== */
+
+        function checkNewYear() {
+
+            const now = Date.now();
+
+            // Si le 1er janvier 2027 est arrivé
+
+            if (now >= newYearDate) {
+
+                // Masquer le compte à rebours
+
+                countdownSection.hidden = true;
+
+                // Afficher la nouvelle page
+
+                newYearSection.hidden = false;
+
+                return true;
+            }
+
+            // Sinon, afficher le compte à rebours
+
+            countdownSection.hidden = false;
+
+            newYearSection.hidden = true;
+
+            return false;
+        }
+
+
+        /* ==============================
+           4. COMPTE À REBOURS
+        ============================== */
+
+        function updateCountdown() {
+
+            // Vérifier d'abord si la nouvelle année est arrivée
+
+            if (checkNewYear()) {
+
+                clearInterval(countdownInterval);
+
+                return;
+            }
+
+            const now = Date.now();
+
+            const distance = newYearDate - now;
+
+            const days = Math.floor(
+                distance / (1000 * 60 * 60 * 24)
+            );
+
+            const hours = Math.floor(
+                (distance % (1000 * 60 * 60 * 24))
+                / (1000 * 60 * 60)
+            );
+
+            const minutes = Math.floor(
+                (distance % (1000 * 60 * 60))
+                / (1000 * 60)
+            );
+
+            const seconds = Math.floor(
+                (distance % (1000 * 60))
+                / 1000
+            );
+
+
+            // Afficher les résultats
+
+            document.getElementById("days").textContent =
+                String(days).padStart(2, "0");
+
+            document.getElementById("hours").textContent =
+                String(hours).padStart(2, "0");
+
+            document.getElementById("minutes").textContent =
+                String(minutes).padStart(2, "0");
+
+            document.getElementById("seconds").textContent =
+                String(seconds).padStart(2, "0");
+
+        }
+
+
+        /* ==============================
+           5. LANCEMENT AUTOMATIQUE
+        ============================== */
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+
+        // Exécution immédiate au chargement
+
+        updateCountdown();
+    </script>
+
+</body>
+
+</html>
